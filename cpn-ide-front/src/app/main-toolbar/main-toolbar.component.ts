@@ -55,7 +55,10 @@ export class MainToolbarComponent implements OnInit {
           fs.path,
           this.projectService.getStringProjectDataForSave(),
           (err) => {
-            console.log("Save project error");
+            if (err) {
+              console.error("Save project error", err);
+              alert(`Failed to save project:\n${err.message || err}`);
+            }
           }
         );
       } else {
@@ -263,7 +266,10 @@ export class MainToolbarComponent implements OnInit {
         fs.path,
         this.projectService.getStringProjectDataForSave(),
         (err) => {
-          console.log("Save project error", err);
+          if (err) {
+            console.error("Save project error", err);
+            alert(`Failed to save project:\n${err.message || err}`);
+          }
         }
       );
     } else {

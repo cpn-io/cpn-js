@@ -29,9 +29,14 @@ export class FileService {
           if (newFileName) {
             console.log("saveAsText bookmark", bookmark);
             const fs = this.electronService.remote.require("fs");
-            fs.writeFileSync(newFileName, charArray);
-            this.accessCpnService.setFc({ fs: fs, path: newFileName });
-            callback(newFileName);
+            try {
+              fs.writeFileSync(newFileName, charArray);
+              this.accessCpnService.setFc({ fs: fs, path: newFileName });
+              callback(newFileName);
+            } catch (err) {
+              console.error("Save project error", err);
+              alert(`Failed to save project:\n${err.message || err}`);
+            }
           } else {
             console.error(
               this.constructor.name,

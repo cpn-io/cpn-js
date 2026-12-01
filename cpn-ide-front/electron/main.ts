@@ -33,8 +33,7 @@ app.on("ready", () => {
   // setTimeout(() => createWindow(), 5000);
 });
 
-function startingFront() {
-  const waitParams = { count: 30 };
+function startingFront(waitParams = { count: 30 }) {
   findProcess("name", "cpn-ide-back").then(
     (list) => {
       if (list && list.length) {
@@ -56,7 +55,7 @@ function waitingServer(waitingParams) {
     waitingParams.count--;
     log.info("wait", waitingParams.count);
     setTimeout(() => {
-      startingFront();
+      startingFront(waitingParams);
     }, 1000);
   } else {
     log.info("out of wait limit");
